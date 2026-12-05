@@ -263,6 +263,10 @@ pytest -q                      # COST_ALLOC_BIG=1 adds the 3M-row memory test
 
 CI runs ruff and pytest on Ubuntu and Windows with Python 3.11 and 3.14.
 
+## Related projects
+
+- [budget-var](https://github.com/chasebuilds/budget-var): budget vs actual variance for small businesses
+
 ## License
 
 MIT
