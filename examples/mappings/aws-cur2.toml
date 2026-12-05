@@ -1,0 +1,30 @@
+# General shape of an AWS Data Exports CUR 2.0 file (line item columns).
+# Column names below are from the CUR 2.0 line item data dictionary:
+#   https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-cur2-line-item.html
+# Resource ids only appear if the export was created with "include resources".
+# Not verified here: where your export puts tags and the savings plan / reservation ARN.
+# Check your own export's header and fill those in.
+
+[columns]
+date = "line_item_usage_start_date"      # YYYY-MM-DDTHH:mm:ssZ; the first 10 characters are used
+account = "line_item_usage_account_id"
+service = "line_item_product_code"
+resource_id = "line_item_resource_id"
+usage_type = "line_item_usage_type"
+cost = "line_item_unblended_cost"
+charge_type = "line_item_line_item_type"
+# tags = "<your tag column>"             # a JSON object column, or use tag_prefix for one column per tag
+# commitment_id = "<savings plan or reservation ARN column>"
+
+[charge_types]
+# Values listed for line_item_line_item_type in the data dictionary.
+upfront = ["Fee", "SavingsPlanUpfrontFee"]
+covered = ["SavingsPlanCoveredUsage", "DiscountedUsage"]
+credit = ["Credit", "Refund", "Discount", "BundledDiscount", "SavingsPlanNegation"]
+tax = ["Tax"]
+fee = ["RIFee", "SavingsPlanRecurringFee"]
+
+[amortization]
+# Line items do not carry the commitment term; set it here (or map term_months).
+default_term_months = 12
+allocate_by = "owner"

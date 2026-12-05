@@ -1,0 +1,23 @@
+# Generic schema: the column names already match, so this mostly declares charge types.
+[columns]
+date = "date"
+account = "account"
+service = "service"
+resource_id = "resource_id"
+usage_type = "usage_type"
+cost = "cost"
+tags = "tags"
+charge_type = "charge_type"
+commitment_id = "commitment_id"
+term_months = "term_months"
+list_cost = "list_cost"
+
+[charge_types]
+upfront = ["Upfront"]
+covered = ["Covered"]
+credit = ["Refund", "Credit"]
+fee = ["Fee"]
+
+[amortization]
+default_term_months = 12
+allocate_by = "covered"

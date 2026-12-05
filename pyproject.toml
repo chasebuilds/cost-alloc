@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cost-alloc"
+version = "0.1.0"
+description = "Cloud cost allocation and showback from billing CSV exports: rules as data, shared-cost splits reconciled to the cent, coverage, anomalies, amortization."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "chasebuilds" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["finops", "cloud-cost", "showback", "chargeback", "cost-allocation", "billing", "anomaly-detection"]
+
+[project.optional-dependencies]
+xlsx = ["openpyxl>=3.1"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+cost-alloc = "cost_alloc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# The report is HTML, CSS and JavaScript inside one string; wrapping it would hurt readability.
+"src/cost_alloc/report_html.py" = ["E501"]
+# Markdown table rows and the embedded example TOML read better unwrapped.
+"src/cost_alloc/evaluate.py" = ["E501"]
+"src/cost_alloc/generate.py" = ["E501"]

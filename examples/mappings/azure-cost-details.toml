@@ -1,0 +1,31 @@
+# General shape of an Azure Cost Management cost details export (actual cost).
+# Field names are from "Understand usage details fields":
+#   https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields
+# Field names differ in casing between account types (EA, MCA, pay-as-you-go); match your header.
+# Not verified here: the exact text format of the Tags column in your file. The reader accepts a
+# JSON object, a bare '"k": "v", ...' list, or k=v pairs.
+
+[columns]
+date = "Date"
+account = "SubscriptionId"
+service = "MeterCategory"
+resource_id = "ResourceId"
+usage_type = "MeterName"
+cost = "CostInBillingCurrency"           # EA and pay-as-you-go files may call this Cost or PreTaxCost
+tags = "Tags"
+charge_type = "ChargeType"
+commitment_id = "ProductOrderId"         # ties a reservation purchase to its usage records
+
+[date]
+# Remove this line if your Date column is already YYYY-MM-DD.
+format = "%m/%d/%Y"
+
+[charge_types]
+upfront = ["Purchase"]
+credit = ["Refund"]
+usage = ["Usage", "UnusedReservation"]
+
+[amortization]
+# The Term column is an ISO 8601 duration (P1M, P1Y, P3Y), not a month count, so it is not mapped.
+default_term_months = 12
+allocate_by = "owner"

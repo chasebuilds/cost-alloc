@@ -1,0 +1,96 @@
+# Example allocation rules for the synthetic data set. First match wins.
+[settings]
+teams = ["payments", "search", "growth", "data-platform", "mobile", "ml-research"]
+required_tag = "team"
+tag_keys = ["team", "app", "env"]
+
+# 1. Shared costs go to pools before anything else looks at them.
+[[rule]]
+name = "shared services"
+type = "service"
+services = ["Support"]
+pool = "support"
+
+[[rule]]
+name = "shared networking"
+type = "service"
+services = ["Shared Networking"]
+pool = "network"
+
+[[rule]]
+name = "security tooling"
+type = "service"
+services = ["Security Tooling"]
+pool = "security"
+
+[[rule]]
+name = "commitment fees"
+type = "service"
+services = ["Savings Plan"]
+pool = "commitments"
+
+[[rule]]
+name = "shared cluster nodes"
+type = "resource"
+pattern = "^eks-node-shared-"
+pool = "platform-cluster"
+
+# 2. Tags.
+[[rule]]
+name = "team tag"
+type = "tag"
+key = "team"
+
+[[rule]]
+name = "app tag"
+type = "tag"
+key = "app"
+map = { checkout = "payments", ledger = "payments", indexer = "search", "query-api" = "search", campaigns = "growth", referrals = "growth", lakehouse = "data-platform", etl = "data-platform", "mobile-bff" = "mobile", push = "mobile", trainer = "ml-research", notebooks = "ml-research" }
+
+# 3. Dedicated accounts.
+[[rule]]
+name = "team accounts"
+type = "account"
+map = { "100000000003-example" = "data-platform", "100000000004-example" = "ml-research" }
+
+# 4. Naming conventions.
+[[rule]]
+name = "team node groups"
+type = "resource"
+pattern = "^eks-node-(?P<team>[a-z-]+?)-[0-9]"
+
+# 5. Service defaults: a best guess for whoever uses the service most.
+[[rule]]
+name = "cdn default"
+type = "service"
+services = ["CDN"]
+team = "mobile"
+
+[[rule]]
+name = "warehouse default"
+type = "service"
+services = ["Data Warehouse"]
+team = "data-platform"
+
+[[pool]]
+name = "support"
+method = "proportional"
+
+[[pool]]
+name = "security"
+method = "even"
+
+[[pool]]
+name = "network"
+method = "fixed"
+shares = { "pool:platform-cluster" = 40, payments = 15, search = 15, growth = 10, mobile = 10, "data-platform" = 5, "ml-research" = 5 }
+
+[[pool]]
+name = "platform-cluster"
+method = "driver"
+driver = "vcpu_hours"
+
+[[pool]]
+name = "commitments"
+method = "proportional"
+targets = ["payments", "search", "growth"]

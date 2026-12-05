@@ -1,0 +1,25 @@
+# General shape of a Google Cloud billing export after flattening it with a query.
+# The standard usage cost export is a BigQuery table with nested fields (project.id,
+# service.description, sku.description, repeated labels and credits), described at:
+#   https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage
+# That page says the standard export has no resource-level cost data (the detailed export does).
+# Flatten to CSV first, for example (not run against BigQuery here):
+#
+#   SELECT
+#     usage_start_time,
+#     project.id AS project_id,
+#     service.description AS service,
+#     sku.description AS sku,
+#     cost + IFNULL((SELECT SUM(c.amount) FROM UNNEST(credits) AS c), 0) AS net_cost,
+#     TO_JSON_STRING(labels) AS labels
+#   FROM `<your billing export table>`
+#
+# The reader accepts labels as a JSON array of {"key": ..., "value": ...} objects.
+
+[columns]
+date = "usage_start_time"
+account = "project_id"
+service = "service"
+usage_type = "sku"
+cost = "net_cost"
+tags = "labels"

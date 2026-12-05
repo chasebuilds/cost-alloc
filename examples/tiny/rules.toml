@@ -1,0 +1,24 @@
+# Minimal rules for examples/tiny/billing.csv (tags come from the tag_team column).
+[settings]
+teams = ["payments", "search"]
+
+[[rule]]
+name = "support plan"
+type = "service"
+services = ["Support"]
+pool = "support"
+
+[[rule]]
+name = "team tag"
+type = "tag"
+key = "team"
+
+[[rule]]
+name = "app tag"
+type = "tag"
+key = "app"
+map = { checkout = "payments" }
+
+[[pool]]
+name = "support"
+method = "even"

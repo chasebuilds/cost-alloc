@@ -1,0 +1,7 @@
+date,account,service,resource_id,usage_type,cost,tags,tag_team
+2026-04-01,100000000001-example,Compute,i-0000000000a1,BoxUsage,12.50,"{""app"": ""checkout""}",
+2026-04-01,100000000001-example,Compute,i-0000000000b2,BoxUsage,20.00,,search
+2026-04-01,100000000001-example,Object Storage,bkt-unknown-01,Storage,3.333333,,
+2026-04-01,100000000001-example,Support,,Support-Business,100.00,,
+2026-04-02,100000000001-example,Compute,i-0000000000a1,BoxUsage,12.75,"{""app"": ""checkout""}",
+2026-04-02,100000000001-example,Compute,i-0000000000b2,BoxUsage,-1.00,,search
